@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      NOTESAPP_SECRET_KEY: ${NOTESAPP_SECRET_KEY:-change-me-to-a-long-random-string}
+      NOTESAPP_DATABASE_URL: sqlite:////data/notes_app.db
+    volumes:
+      - notes_data:/data
+
+volumes:
+  notes_data:
